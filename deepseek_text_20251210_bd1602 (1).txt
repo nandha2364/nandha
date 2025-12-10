@@ -1,0 +1,37 @@
+┌─────────────────────────────────────────────────────────────────────────┐
+│                    GITHUB BRANCH STRATEGY & WORKFLOW                    │
+│                     (Three-Tier Approval Architecture)                  │
+└─────────────────────────────────────────────────────────────────────────┘
+
+                         ┌─────────────────────┐
+                         │   GITHUB REPOSITORY │
+                         └──────────┬──────────┘
+                                    │
+              ┌─────────────────────┼─────────────────────┐
+              │                     │                     │
+    ┌─────────▼─────────┐ ┌────────▼─────────┐ ┌────────▼─────────┐
+    │   MAIN BRANCH     │ │ DEVELOPMENT BRANCH│ │  FEATURE BRANCH  │
+    │  (Production)     │ │   (Staging/QA)    │ │   (Development)  │
+    ├───────────────────┤ ├───────────────────┤ ├───────────────────┤
+    │ Protection Rules: │ │ Protection Rules: │ │ Access:           │
+    │ • PR Required     │ │ • PR Required     │ │ • Direct pushes   │
+    │ • Your Approval   │ │ • TL Approval     │ │ • No restrictions │
+    │                   │ │                   │ │                   │
+    │ Owner: YOU        │ │ Owner: TEAM LEAD  │ │ Owner: DEVELOPERS │
+    │ (Final Approver)  │ │ (Integration Gate)│ │ (Active Work)     │
+    └─────────┬─────────┘ └────────┬──────────┘ └────────┬──────────┘
+              │                     │                     │
+              │          ┌──────────▼──────────┐         │
+              │          │   PULL REQUEST      │         │
+              │          │  feature → dev      │◄────────┘
+              │          │                     │
+              │          │ Approval: TEAM LEAD │
+              │          └──────────┬──────────┘
+              │                     │
+    ┌─────────▼─────────────────────▼─────────┐
+    │         PULL REQUEST                    │
+    │         dev → main                      │
+    │                                         │
+    │      Approval: YOU (Org Owner)          │
+    │       (Final Production Merge)          │
+    └─────────────────────────────────────────┘
